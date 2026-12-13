@@ -2,49 +2,60 @@
 
 Website + resource hub for people making **Gorilla Tag copies** / private clients.
 
-**Repo:** https://github.com/iforhot/gorilla-tag-cosmetics
+**Repo:** https://github.com/iforhot/gorilla-tag-copy  
+**Live site (after enabling Pages):** https://iforhot.github.io/gorilla-tag-copy/
 
 ## What's here
 
 | Section | Description |
 |---------|-------------|
-| **Unity Projects** | Home page – showcases Unity projects you upload |
-| **Cosmetics** | Searchable database of GT cosmetics |
-| **Mod Menus** | Place for mod menus used with copies |
-| **Scripts** | Useful C# / Harmony scripts |
-| **Resources** | Tools, links, and general help |
+| **Unity Projects** | Downloadable Unity projects |
+| **Mod Menus** | Mod menus for GTAG copies |
+| **Scripts** | C# / Harmony scripts |
+| **Cosmetics** | Searchable cosmetics list |
+| **Resources** | Tools and links |
 
 ## Folder Structure
 
 ```
-├── website/          ← The actual website (index.html + css + js)
-├── UnityProjects/    ← Drop full Unity projects here (home page)
-├── ModMenus/         ← Mod menu DLLs + assets
-├── Scripts/          ← C# scripts & utilities
-├── data/             ← Cosmetics JSON/CSV/raw dump
+├── index.html          ← The website (single page)
+├── css/                ← Styles
+├── js/                 ← JavaScript
+├── data/               ← Download indexes + cosmetics data
+│   ├── projects.json
+│   ├── menus.json
+│   └── scripts.json
+├── UnityProjects/      ← Drop full Unity projects here
+├── ModMenus/           ← Mod menu files
+├── Scripts/            ← C# scripts
 └── README.md
 ```
 
-## How to use
+## How to enable the website
 
-1. **Add a Unity project**  
-   Put the whole project inside `UnityProjects/YourProjectName/`
+1. Go to the repo → **Settings** → **Pages**
+2. Source: **Deploy from a branch**
+3. Branch: `main`
+4. Folder: `/ (root)`
+5. Save
 
-2. **Add a mod menu**  
-   Create a folder under `ModMenus/` with the DLL + README
+After 1–2 minutes the site will be live at:  
+**https://iforhot.github.io/gorilla-tag-copy/**
 
-3. **Add scripts**  
-   Drop `.cs` files into `Scripts/`
+## How to add downloads
 
-4. **Enable the website (GitHub Pages)**  
-   - Go to repo **Settings → Pages**
-   - Source: Deploy from a branch → `main`
-   - Folder: `/ (root)` **or** `/website`
+1. Upload your files to the matching folder (`UnityProjects/`, `ModMenus/`, or `Scripts/`)
+2. Edit the matching JSON file in `data/`:
 
-   After enabling, the site will be at:  
-   `https://iforhot.github.io/gorilla-tag-cosmetics/`
+```json
+{
+  "name": "My Project",
+  "description": "Short description",
+  "version": "1.0",
+  "download": "https://github.com/iforhot/gorilla-tag-copy/raw/main/UnityProjects/MyProject.zip"
+}
+```
 
 ## Disclaimer
 
-This is for educational and private-server development only.  
-Do not use any content here against official Gorilla Tag servers or accounts.
+For private / educational use only. Do not use against official Gorilla Tag servers or accounts.
