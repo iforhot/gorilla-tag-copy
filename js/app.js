@@ -13,12 +13,12 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
 
 function getIcon(item) {
   if (item.type === 'dir') return '📁';
-  const name = item.name.toLowerCase();
+  const name = (item.name || '').toLowerCase();
+  if (name.endsWith('.apk')) return '📱';
   if (name.endsWith('.zip') || name.endsWith('.rar') || name.endsWith('.7z')) return '📦';
   if (name.endsWith('.dll')) return '⚙️';
   if (name.endsWith('.cs')) return '📜';
   if (name.endsWith('.unitypackage')) return '🎮';
-  if (name.endsWith('.json') || name.endsWith('.txt') || name.endsWith('.md')) return '📄';
   return '📄';
 }
 
@@ -36,17 +36,11 @@ function niceName(filename) {
     .replace(/\b\w/g, c => c.toUpperCase());
 }
 
-// Direct verified GitHub download links
 function downloadUrl(item) {
+  if (item.download) return item.download;
   if (item.type === 'file') {
-    // Official GitHub download URL
     return `https://github.com/${REPO}/raw/main/${item.path}`;
   }
-  // Folders open on GitHub
-  return `https://github.com/${REPO}/tree/main/${item.path}`;
-}
-
-function viewUrl(item) {
   return `https://github.com/${REPO}/tree/main/${item.path}`;
 }
 
@@ -54,8 +48,10 @@ function renderItems(containerId, items, emptyMsg) {
   const el = document.getElementById(containerId);
 
   const filtered = (items || []).filter(i =>
-    !i.name.startsWith('.') &&
-    i.name.toLowerCase() !== 'readme.md'
+    !i.name || (
+      !i.name.startsWith('.') &&
+      i.name.toLowerCase() !== 'readme.md'
+    )
   );
 
   if (!filtered.length) {
@@ -65,38 +61,65 @@ function renderItems(containerId, items, emptyMsg) {
 
   el.innerHTML = filtered.map(item => {
     const isDir = item.type === 'dir';
+    const isExternal = !!item.download;
+    const title = item.name ? niceName(item.name) : 'Download';
+    const displayName = item.filename || item.name || '';
+    const icon = item.icon || getIcon(item);
+
     return `
       <div class="card">
-        <div class="card-icon">${getIcon(item)}</div>
-        <h3>${niceName(item.name)}</h3>
-        <div class="meta">${isDir ? 'Folder' : formatSize(item.size)} · ${item.name}</div>
-        <div class="desc">${isDir ? 'Opens the folder on GitHub so you can download it.' : 'Direct download from GitHub.'}</div>
+        <div class="card-icon">${icon}</div>
+        <h3>${title}</h3>
+        <div class="meta">${isExternal ? 'External link' : (isDir ? 'Folder' : formatSize(item.size))} · ${displayName}</div>
+        <div class="desc">${item.description || (isDir ? 'Opens the folder on GitHub.' : 'Direct download.')}</div>
         <a class="btn" href="${downloadUrl(item)}" target="_blank" rel="noopener">
-          ${isDir ? 'Open Folder' : 'Download'}
-        </a>
-        <a class="btn secondary" href="${viewUrl(item)}" target="_blank" rel="noopener">
-          View on GitHub
+          Download
         </a>
       </div>
     `;
   }).join('');
 }
 
-async function loadFolder(path, containerId, emptyMsg) {
+async function loadFolder(path) {
   try {
     const res = await fetch(`${API}/${path}`);
-    if (!res.ok) throw new Error('Failed to load');
-    const data = await res.json();
-    renderItems(containerId, data, emptyMsg);
+    if (!res.ok) throw new Error('Failed');
+    return await res.json();
   } catch (e) {
-    document.getElementById(containerId).innerHTML =
-      `<div class="empty">Could not load files.<br>Make sure the folder exists and the repo is public.</div>`;
+    return null;
   }
 }
 
-loadFolder('UnityProjects', 'projects-grid', 'No projects yet.<br>Upload folders or .zip files into <strong>UnityProjects/</strong>');
-loadFolder('ModMenus', 'menus-grid', 'No mod menus yet.<br>Upload files into <strong>ModMenus/</strong>');
-loadFolder('Scripts', 'scripts-grid', 'No scripts yet.<br>Upload .cs or other files into <strong>Scripts/</strong>');
+async function loadAll() {
+  let external = [];
+  try {
+    const res = await fetch('data/external.json');
+    if (res.ok) external = await res.json();
+  } catch (e) {}
+
+  const [projects, menus, scripts] = await Promise.all([
+    loadFolder('UnityProjects'),
+    loadFolder('ModMenus'),
+    loadFolder('Scripts')
+  ]);
+
+  const projectItems = [
+    ...external.map(e => ({
+      name: e.name,
+      filename: e.filename || e.name,
+      description: e.description || '',
+      download: e.download,
+      icon: e.icon || '📱'
+    })),
+    ...(projects || [])
+  ];
+
+  renderItems('projects-grid', projectItems, 'No projects yet.<br>Add links in <strong>data/external.json</strong> or upload to UnityProjects/');
+  renderItems('menus-grid', menus || [], 'No mod menus yet.<br>Upload files into <strong>ModMenus/</strong>');
+  renderItems('scripts-grid', scripts || [], 'No scripts yet.<br>Upload files into <strong>Scripts/</strong>');
+}
+
+loadAll();
 
 const cosmetics = [
   { code: "LSABN", name: "SHINY ROCK SPECIAL" },
