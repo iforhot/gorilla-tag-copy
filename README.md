@@ -1,57 +1,50 @@
-# Gorilla Tag Cosmetics
+# GTAG Copies Hub
 
-Complete structured list of **Gorilla Tag** cosmetics / items extracted from the provided data dump.
+Website + resource hub for people making **Gorilla Tag copies** / private clients.
 
 **Repo:** https://github.com/iforhot/gorilla-tag-cosmetics
 
-## Contents
+## What's here
 
-| File | Description |
-|------|-------------|
-| `data/cosmetics.json` | Full list in JSON (easy for scripts / Unity) |
-| `data/cosmetics.csv` | Same data as CSV (easy for spreadsheets) |
-| `data/raw.txt` | Original raw text dump |
-| `UnityProjects/` | Drop your Unity projects here |
+| Section | Description |
+|---------|-------------|
+| **Unity Projects** | Home page – showcases Unity projects you upload |
+| **Cosmetics** | Searchable database of GT cosmetics |
+| **Mod Menus** | Place for mod menus used with copies |
+| **Scripts** | Useful C# / Harmony scripts |
+| **Resources** | Tools, links, and general help |
 
-## Data Format
+## Folder Structure
 
-Each item looks like:
-
-```json
-{
-  "code": "LHAAA",
-  "name": "BANANA HAT",
-  "display": "LHAAA.",
-  "sr": "0SR",
-  "canTryOn": false
-}
+```
+├── website/          ← The actual website (index.html + css + js)
+├── UnityProjects/    ← Drop full Unity projects here (home page)
+├── ModMenus/         ← Mod menu DLLs + assets
+├── Scripts/          ← C# scripts & utilities
+├── data/             ← Cosmetics JSON/CSV/raw dump
+└── README.md
 ```
 
-- **code**: Internal item ID
-- **name**: Human-readable name
-- **display**: Original display string
-- **sr**: SR value from the dump
-- **canTryOn**: Whether the item supports try-on (all currently `false` in this dump)
+## How to use
 
-**Total items:** 1115
+1. **Add a Unity project**  
+   Put the whole project inside `UnityProjects/YourProjectName/`
 
-## Unity Projects
+2. **Add a mod menu**  
+   Create a folder under `ModMenus/` with the DLL + README
 
-This repo is set up so you can upload Unity projects easily:
+3. **Add scripts**  
+   Drop `.cs` files into `Scripts/`
 
-1. Create a folder under `UnityProjects/` (e.g. `UnityProjects/MyCosmeticMod`)
-2. Put your entire Unity project inside it
-3. Commit & push
+4. **Enable the website (GitHub Pages)**  
+   - Go to repo **Settings → Pages**
+   - Source: Deploy from a branch → `main`
+   - Folder: `/ (root)` **or** `/website`
 
-A Unity-friendly `.gitignore` is already included at the root so large Library / Temp folders are ignored.
+   After enabling, the site will be at:  
+   `https://iforhot.github.io/gorilla-tag-cosmetics/`
 
-## Usage
+## Disclaimer
 
-You can clone the repo and start adding your own Unity work right away:
-
-```bash
-git clone https://github.com/iforhot/gorilla-tag-cosmetics.git
-cd gorilla-tag-cosmetics
-```
-
-Then just push your changes.
+This is for educational and private-server development only.  
+Do not use any content here against official Gorilla Tag servers or accounts.
