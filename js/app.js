@@ -36,11 +36,14 @@ function niceName(filename) {
     .replace(/\b\w/g, c => c.toUpperCase());
 }
 
+// Direct verified GitHub download links
 function downloadUrl(item) {
   if (item.type === 'file') {
-    return `https://raw.githubusercontent.com/${REPO}/main/${item.path}`;
+    // Official GitHub download URL
+    return `https://github.com/${REPO}/raw/main/${item.path}`;
   }
-  return `https://download-directory.github.io/?url=https://github.com/${REPO}/tree/main/${item.path}`;
+  // Folders open on GitHub
+  return `https://github.com/${REPO}/tree/main/${item.path}`;
 }
 
 function viewUrl(item) {
@@ -67,9 +70,9 @@ function renderItems(containerId, items, emptyMsg) {
         <div class="card-icon">${getIcon(item)}</div>
         <h3>${niceName(item.name)}</h3>
         <div class="meta">${isDir ? 'Folder' : formatSize(item.size)} · ${item.name}</div>
-        <div class="desc">${isDir ? 'Click download to get the whole folder as a zip.' : 'Direct file download.'}</div>
+        <div class="desc">${isDir ? 'Opens the folder on GitHub so you can download it.' : 'Direct download from GitHub.'}</div>
         <a class="btn" href="${downloadUrl(item)}" target="_blank" rel="noopener">
-          ${isDir ? 'Download Folder' : 'Download'}
+          ${isDir ? 'Open Folder' : 'Download'}
         </a>
         <a class="btn secondary" href="${viewUrl(item)}" target="_blank" rel="noopener">
           View on GitHub
