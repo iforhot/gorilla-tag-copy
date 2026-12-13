@@ -1,53 +1,100 @@
-// Tab switching (single page)
-document.querySelectorAll('.tab').forEach(btn => {
+const REPO = 'iforhot/gorilla-tag-copy';
+const API = `https://api.github.com/repos/${REPO}/contents`;
+
+// Tabs
+document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById(btn.dataset.tab).classList.add('active');
   });
 });
 
-// Helper to render download cards
-function renderDownloads(containerId, items, emptyText) {
+function getIcon(item) {
+  if (item.type === 'dir') return '📁';
+  const name = item.name.toLowerCase();
+  if (name.endsWith('.zip') || name.endsWith('.rar') || name.endsWith('.7z')) return '📦';
+  if (name.endsWith('.dll')) return '⚙️';
+  if (name.endsWith('.cs')) return '📜';
+  if (name.endsWith('.unitypackage')) return '🎮';
+  if (name.endsWith('.json') || name.endsWith('.txt') || name.endsWith('.md')) return '📄';
+  return '📄';
+}
+
+function formatSize(bytes) {
+  if (!bytes) return '';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+function niceName(filename) {
+  return filename
+    .replace(/\.[^/.]+$/, '')
+    .replace(/[-_]/g, ' ')
+    .replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function downloadUrl(item) {
+  if (item.type === 'file') {
+    return `https://raw.githubusercontent.com/${REPO}/main/${item.path}`;
+  }
+  return `https://download-directory.github.io/?url=https://github.com/${REPO}/tree/main/${item.path}`;
+}
+
+function viewUrl(item) {
+  return `https://github.com/${REPO}/tree/main/${item.path}`;
+}
+
+function renderItems(containerId, items, emptyMsg) {
   const el = document.getElementById(containerId);
-  if (!items || items.length === 0) {
-    el.innerHTML = `<div class="empty">${emptyText}</div>`;
+
+  const filtered = (items || []).filter(i =>
+    !i.name.startsWith('.') &&
+    i.name.toLowerCase() !== 'readme.md'
+  );
+
+  if (!filtered.length) {
+    el.innerHTML = `<div class="empty">${emptyMsg}</div>`;
     return;
   }
 
-  el.innerHTML = items.map(item => `
-    <div class="card">
-      <h3>${item.name}</h3>
-      <p>${item.description || ''}</p>
-      ${item.version ? `<p style="font-size:12px;color:#8b93a7">v${item.version}</p>` : ''}
-      <a class="download-btn" href="${item.download}" target="_blank" rel="noopener">
-        Download
-      </a>
-    </div>
-  `).join('');
+  el.innerHTML = filtered.map(item => {
+    const isDir = item.type === 'dir';
+    return `
+      <div class="card">
+        <div class="card-icon">${getIcon(item)}</div>
+        <h3>${niceName(item.name)}</h3>
+        <div class="meta">${isDir ? 'Folder' : formatSize(item.size)} · ${item.name}</div>
+        <div class="desc">${isDir ? 'Click download to get the whole folder as a zip.' : 'Direct file download.'}</div>
+        <a class="btn" href="${downloadUrl(item)}" target="_blank" rel="noopener">
+          ${isDir ? 'Download Folder' : 'Download'}
+        </a>
+        <a class="btn secondary" href="${viewUrl(item)}" target="_blank" rel="noopener">
+          View on GitHub
+        </a>
+      </div>
+    `;
+  }).join('');
 }
 
-// Load projects, menus, scripts
-async function loadData() {
+async function loadFolder(path, containerId, emptyMsg) {
   try {
-    const [projects, menus, scripts] = await Promise.all([
-      fetch('data/projects.json').then(r => r.json()).catch(() => []),
-      fetch('data/menus.json').then(r => r.json()).catch(() => []),
-      fetch('data/scripts.json').then(r => r.json()).catch(() => [])
-    ]);
-
-    renderDownloads('projects-list', projects, 'No Unity projects uploaded yet.<br>Add some to UnityProjects/ and list them in data/projects.json');
-    renderDownloads('menus-list', menus, 'No mod menus uploaded yet.<br>Add some to ModMenus/ and list them in data/menus.json');
-    renderDownloads('scripts-list', scripts, 'No scripts uploaded yet.<br>Add some to Scripts/ and list them in data/scripts.json');
+    const res = await fetch(`${API}/${path}`);
+    if (!res.ok) throw new Error('Failed to load');
+    const data = await res.json();
+    renderItems(containerId, data, emptyMsg);
   } catch (e) {
-    console.error(e);
+    document.getElementById(containerId).innerHTML =
+      `<div class="empty">Could not load files.<br>Make sure the folder exists and the repo is public.</div>`;
   }
 }
 
-loadData();
+loadFolder('UnityProjects', 'projects-grid', 'No projects yet.<br>Upload folders or .zip files into <strong>UnityProjects/</strong>');
+loadFolder('ModMenus', 'menus-grid', 'No mod menus yet.<br>Upload files into <strong>ModMenus/</strong>');
+loadFolder('Scripts', 'scripts-grid', 'No scripts yet.<br>Upload .cs or other files into <strong>Scripts/</strong>');
 
-// Cosmetics sample + search
 const cosmetics = [
   { code: "LSABN", name: "SHINY ROCK SPECIAL" },
   { code: "LBAAD", name: "ADMINISTRATOR BADGE" },
@@ -91,13 +138,9 @@ const cosmetics = [
 ];
 
 function renderCosmetics(list) {
-  const tbody = document.getElementById('cosmetics-body');
-  tbody.innerHTML = list.map(c => `
-    <tr>
-      <td>${c.code}</td>
-      <td>${c.name}</td>
-    </tr>
-  `).join('');
+  document.getElementById('cosmetics-body').innerHTML = list.map(c =>
+    `<tr><td>${c.code}</td><td>${c.name}</td></tr>`
+  ).join('');
 }
 
 renderCosmetics(cosmetics);
