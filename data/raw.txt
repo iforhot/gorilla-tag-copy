@@ -1,0 +1,52 @@
+====================================
+LSABN. ; LSABN. (override SHINY ROCK SPECIAL) ; 0SR ; canTryOn = False
+====================================
+Early Access Supporter Pack ; Early Access Supporter Pack (override ) ; 0SR ; canTryOn = False
+====================================
+LBAAD. ; LBAAD. (override ADMINISTRATOR BADGE) ; 0SR ; canTryOn = False
+====================================
+LFAAN. ; LFAAN. (override AVIATORS) ; 0SR ; canTryOn = False
+====================================
+LHAAA. ; LHAAA. (override BANANA HAT) ; 0SR ; canTryOn = False
+====================================
+LHABB. ; LHABB. (override CHROME COWBOY HAT) ; 0SR ; canTryOn = False
+====================================
+LHAAM. ; LHAAM. (override CLOCHE) ; 0SR ; canTryOn = False
+====================================
+LHAAK. ; LHAAK. (override COCONUT) ; 0SR ; canTryOn = False
+====================================
+LHAAN. ; LHAAN. (override COWBOY HAT) ; 0SR ; canTryOn = False
+====================================
+LBAAE. ; LBAAE. (override EARLY ACCESS) ; 0SR ; canTryOn = False
+====================================
+LHAAO. ; LHAAO. (override FEZ) ; 0SR ; canTryOn = False
+====================================
+LHAAL. ; LHAAL. (override SUNHAT) ; 0SR ; canTryOn = False
+====================================
+LHABA. ; LHABA. (override SUNNY SUNHAT) ; 0SR ; canTryOn = False
+====================================
+LSAAS. ; LSAAS. (override SWEETHEART BUNDLE) ; 0SR ; canTryOn = False
+====================================
+LHAAP. ; LHAAP. (override TOP HAT) ; 0SR ; canTryOn = False
+====================================
+LFAAM. ; LFAAM. (override TORTOISESHELL SUNGLASSES) ; 0SR ; canTryOn = False
+====================================
+LHAAF. ; LHAAF. (override BASEBALL CAP) ; 0SR ; canTryOn = False
+====================================
+LHAAQ. ; LHAAQ. (override BASIC BEANIE) ; 0SR ; canTryOn = False
+====================================
+LFAAC. ; LFAAC. (override BASIC EARRINGS) ; 0SR ; canTryOn = False
+====================================
+LBAAC. ; LBAAC. (override BASIC SCARF) ; 0SR ; canTryOn = False
+====================================
+LFAAA. ; LFAAA. (override BIG EYEBROWS) ; 0SR ; canTryOn = False
+====================================
+LBAAB. ; LBAAB. (override BOWTIE) ; 0SR ; canTryOn = False
+====================================
+LFABC. ; LFABC. (override BOXY SUNGLASSES) ; 0SR ; canTryOn = False
+====================================
+LBAAG. ; LBAAG. (override CANYON PIN) ; 0SR ; canTryOn = False
+====================================
+LHABC. ; LHABC. (override CHEFS HAT) ; 0SR ; canTryOn = False
+====================================
+(Full original dump with 1115 items is available - the complete structured JSON and CSV will be added next)
