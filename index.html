@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTAG Copies Hub</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="layout">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">🦍</span>
+        <span class="name">GTAG Copies Hub</span>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="projects">Unity Projects</button>
+        <button class="tab" data-tab="modmenus">Mod Menus</button>
+        <button class="tab" data-tab="scripts">Scripts</button>
+        <button class="tab" data-tab="cosmetics">Cosmetics</button>
+        <button class="tab" data-tab="resources">Resources</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <section id="projects" class="panel active">
+        <div class="section-header">
+          <h1>Unity Projects</h1>
+          <p>Downloadable Unity projects for Gorilla Tag copies</p>
+        </div>
+        <div class="info-box">
+          <strong>How to add a project:</strong> Upload the full Unity project folder into <code>UnityProjects/</code>, then add it to <code>data/projects.json</code>.
+        </div>
+        <div class="download-grid" id="projects-list"></div>
+      </section>
+
+      <section id="modmenus" class="panel">
+        <div class="section-header">
+          <h1>Mod Menus</h1>
+          <p>Mod menus for GTAG copies / custom clients</p>
+        </div>
+        <div class="info-box">
+          <strong>How to add a menu:</strong> Put the menu folder inside <code>ModMenus/</code> and list it in <code>data/menus.json</code>.
+        </div>
+        <div class="download-grid" id="menus-list"></div>
+      </section>
+
+      <section id="scripts" class="panel">
+        <div class="section-header">
+          <h1>Scripts</h1>
+          <p>Useful C# scripts and Harmony patches</p>
+        </div>
+        <div class="info-box">
+          <strong>How to add scripts:</strong> Drop files into <code>Scripts/</code> and list them in <code>data/scripts.json</code>.
+        </div>
+        <div class="download-grid" id="scripts-list"></div>
+      </section>
+
+      <section id="cosmetics" class="panel">
+        <div class="section-header">
+          <h1>Cosmetics List</h1>
+          <p>Searchable list of Gorilla Tag cosmetics</p>
+        </div>
+        <input type="text" id="search" class="search" placeholder="Search by name or code..." />
+        <div class="table-box">
+          <table>
+            <thead><tr><th>Code</th><th>Name</th></tr></thead>
+            <tbody id="cosmetics-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="resources" class="panel">
+        <div class="section-header">
+          <h1>Resources</h1>
+          <p>Tools and useful links</p>
+        </div>
+        <div class="download-grid">
+          <div class="card">
+            <h3>Recommended Tools</h3>
+            <ul>
+              <li>Unity (match game version)</li>
+              <li>BepInEx</li>
+              <li>HarmonyX</li>
+              <li>AssetStudio / UABE</li>
+              <li>dnSpy / ILSpy</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Links</h3>
+            <ul>
+              <li><a href="https://github.com/BepInEx/BepInEx" target="_blank">BepInEx</a></li>
+              <li><a href="https://github.com/iforhot/gorilla-tag-copy" target="_blank">This GitHub Repo</a></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Disclaimer</h3>
+            <p>For private / educational use only. Do not use against official Gorilla Tag servers.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="https://github.com/iforhot/gorilla-tag-copy" target="_blank">GitHub Repository</a>
+    </footer>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
