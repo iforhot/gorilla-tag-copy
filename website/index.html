@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTAG Copies Hub</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar / Nav -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">🦍</div>
+        <div class="logo-text">
+          <span class="title">GTAG Copies</span>
+          <span class="subtitle">Hub</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-tab="home">
+          <span class="icon">🏠</span>
+          <span>Unity Projects</span>
+        </button>
+        <button class="nav-item" data-tab="cosmetics">
+          <span class="icon">🎩</span>
+          <span>Cosmetics</span>
+        </button>
+        <button class="nav-item" data-tab="modmenus">
+          <span class="icon">⚙️</span>
+          <span>Mod Menus</span>
+        </button>
+        <button class="nav-item" data-tab="scripts">
+          <span class="icon">📜</span>
+          <span>Scripts</span>
+        </button>
+        <button class="nav-item" data-tab="resources">
+          <span class="icon">📦</span>
+          <span>Resources</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="https://github.com/iforhot/gorilla-tag-cosmetics" target="_blank" class="github-link">
+          <span>GitHub Repo</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- HOME / UNITY PROJECTS -->
+      <section id="home" class="tab-content active">
+        <header class="page-header">
+          <h1>Unity Projects</h1>
+          <p class="desc">Custom Unity projects and assets for Gorilla Tag copies / private servers.</p>
+        </header>
+
+        <div class="upload-banner">
+          <div>
+            <strong>Want to add your project?</strong>
+            <p>Upload it to the <code>UnityProjects/</code> folder on the GitHub repo and it will appear here.</p>
+          </div>
+          <a href="https://github.com/iforhot/gorilla-tag-cosmetics" target="_blank" class="btn">Open Repo</a>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <div class="project-card empty">
+            <div class="project-icon">📁</div>
+            <h3>No projects yet</h3>
+            <p>Upload your first Unity project to the repo to see it here.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COSMETICS -->
+      <section id="cosmetics" class="tab-content">
+        <header class="page-header">
+          <h1>Cosmetics Database</h1>
+          <p class="desc">Full list of Gorilla Tag cosmetic items (1115+ entries).</p>
+        </header>
+
+        <div class="search-bar">
+          <input type="text" id="cosmetic-search" placeholder="Search cosmetics by name or code..." />
+        </div>
+
+        <div class="table-wrapper">
+          <table id="cosmetics-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Display</th>
+                <th>SR</th>
+              </tr>
+            </thead>
+            <tbody id="cosmetics-body">
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MOD MENUS -->
+      <section id="modmenus" class="tab-content">
+        <header class="page-header">
+          <h1>Mod Menus</h1>
+          <p class="desc">Mod menus and tools commonly used with Gorilla Tag copies / custom clients.</p>
+        </header>
+
+        <div class="cards-grid">
+          <div class="info-card">
+            <h3>BepInEx + Mod Menus</h3>
+            <p>Most GTAG copies use BepInEx as the mod loader. Popular menus include:</p>
+            <ul>
+              <li>II's Stupid Menu / variants</li>
+              <li>ShibaGT / other public menus</li>
+              <li>Custom private menus</li>
+            </ul>
+            <p class="note">Always respect the original game's ToS and only use on private/copy servers.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>How to add a menu</h3>
+            <ol>
+              <li>Create a folder under <code>ModMenus/</code> in the repo</li>
+              <li>Include the DLL + any required assets</li>
+              <li>Add a short README describing features & version</li>
+            </ol>
+          </div>
+
+          <div class="info-card">
+            <h3>Coming soon</h3>
+            <p>Once you upload menus, they will show up here as downloadable cards with version info and changelogs.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCRIPTS -->
+      <section id="scripts" class="tab-content">
+        <header class="page-header">
+          <h1>Scripts</h1>
+          <p class="desc">Useful C# scripts, Harmony patches, and utilities for custom GTAG clients.</p>
+        </header>
+
+        <div class="cards-grid">
+          <div class="info-card">
+            <h3>Common Script Categories</h3>
+            <ul>
+              <li>Player / movement modifications</li>
+              <li>Cosmetic loaders & try-on systems</li>
+              <li>Room / queue helpers</li>
+              <li>UI / menu frameworks</li>
+              <li>Networking / Photon helpers</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>How to contribute scripts</h3>
+            <p>Drop scripts into the <code>Scripts/</code> folder (or create subfolders by category). Include a short description at the top of the file or a README.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Placeholder</h3>
+            <p>Scripts will appear here as downloadable cards once uploaded to the repo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESOURCES -->
+      <section id="resources" class="tab-content">
+        <header class="page-header">
+          <h1>Resources</h1>
+          <p class="desc">Useful links, tools, documentation and assets for making GTAG copies.</p>
+        </header>
+
+        <div class="cards-grid">
+          <div class="info-card">
+            <h3>Recommended Tools</h3>
+            <ul>
+              <li>Unity (matching the version used by the base game)</li>
+              <li>BepInEx</li>
+              <li>HarmonyX / MonoMod</li>
+              <li>AssetStudio / UABE for asset extraction</li>
+              <li>dnSpy / ILSpy for decompiling</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Useful Links</h3>
+            <ul>
+              <li><a href="https://github.com/BepInEx/BepInEx" target="_blank">BepInEx</a></li>
+              <li><a href="https://github.com/iforhot/gorilla-tag-cosmetics" target="_blank">This Repo</a></li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Disclaimer</h3>
+            <p>This site is for educational and private-server development purposes only. Do not use any content here to modify or interfere with official Gorilla Tag servers or accounts.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
