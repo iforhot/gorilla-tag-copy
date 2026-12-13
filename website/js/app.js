@@ -1,91 +1,111 @@
-// Tab switching
-document.querySelectorAll('.nav-item').forEach(btn => {
+// Tab switching (single page)
+document.querySelectorAll('.tab').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
-
-    const tab = btn.dataset.tab;
-    document.querySelectorAll('.tab-content').forEach(section => {
-      section.classList.remove('active');
-    });
-    document.getElementById(tab).classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
   });
 });
 
-// Sample cosmetics data (subset)
-const sampleCosmetics = [
-  { code: "LSABN", name: "SHINY ROCK SPECIAL", display: "LSABN.", sr: "0SR" },
-  { code: "LBAAD", name: "ADMINISTRATOR BADGE", display: "LBAAD.", sr: "0SR" },
-  { code: "LFAAN", name: "AVIATORS", display: "LFAAN.", sr: "0SR" },
-  { code: "LHAAA", name: "BANANA HAT", display: "LHAAA.", sr: "0SR" },
-  { code: "LHABB", name: "CHROME COWBOY HAT", display: "LHABB.", sr: "0SR" },
-  { code: "LHAAM", name: "CLOCHE", display: "LHAAM.", sr: "0SR" },
-  { code: "LHAAK", name: "COCONUT", display: "LHAAK.", sr: "0SR" },
-  { code: "LHAAN", name: "COWBOY HAT", display: "LHAAN.", sr: "0SR" },
-  { code: "LBAAE", name: "EARLY ACCESS", display: "LBAAE.", sr: "0SR" },
-  { code: "LHAAO", name: "FEZ", display: "LHAAO.", sr: "0SR" },
-  { code: "LHAAL", name: "SUNHAT", display: "LHAAL.", sr: "0SR" },
-  { code: "LHABA", name: "SUNNY SUNHAT", display: "LHABA.", sr: "0SR" },
-  { code: "LSAAS", name: "SWEETHEART BUNDLE", display: "LSAAS.", sr: "0SR" },
-  { code: "LHAAP", name: "TOP HAT", display: "LHAAP.", sr: "0SR" },
-  { code: "LFAAM", name: "TORTOISESHELL SUNGLASSES", display: "LFAAM.", sr: "0SR" },
-  { code: "LHAAF", name: "BASEBALL CAP", display: "LHAAF.", sr: "0SR" },
-  { code: "LHAAQ", name: "BASIC BEANIE", display: "LHAAQ.", sr: "0SR" },
-  { code: "LFAAC", name: "BASIC EARRINGS", display: "LFAAC.", sr: "0SR" },
-  { code: "LBAAC", name: "BASIC SCARF", display: "LBAAC.", sr: "0SR" },
-  { code: "LFAAA", name: "BIG EYEBROWS", display: "LFAAA.", sr: "0SR" },
-  { code: "LBAAB", name: "BOWTIE", display: "LBAAB.", sr: "0SR" },
-  { code: "LFABC", name: "BOXY SUNGLASSES", display: "LFABC.", sr: "0SR" },
-  { code: "LHABC", name: "CHEFS HAT", display: "LHABC.", sr: "0SR" },
-  { code: "LHAAS", name: "FLOWER CROWN", display: "LHAAS.", sr: "0SR" },
-  { code: "LHAAG", name: "GOLDEN HEAD", display: "LHAAG.", sr: "0SR" },
-  { code: "LHABP", name: "HEADPHONES1", display: "LHABP.", sr: "0SR" },
-  { code: "LHAAC", name: "PARTY HAT", display: "LHAAC.", sr: "0SR" },
-  { code: "LHAAI", name: "PINEAPPLE HAT", display: "LHAAI.", sr: "0SR" },
-  { code: "LHAAR", name: "WHITE FEDORA", display: "LHAAR.", sr: "0SR" },
-  { code: "LHAAB", name: "CAT EARS", display: "LHAAB.", sr: "0SR" },
-  { code: "LHAAV", name: "CLOWN WIG", display: "LHAAV.", sr: "0SR" },
-  { code: "LHAAU", name: "PUMPKIN HAT", display: "LHAAU.", sr: "0SR" },
-  { code: "LHAAY", name: "STAR PRINCESS TIARA", display: "LHAAY.", sr: "0SR" },
-  { code: "LHAAW", name: "VAMPIRE WIG", display: "LHAAW.", sr: "0SR" },
-  { code: "LHAAX", name: "WEREWOLF EARS", display: "LHAAX.", sr: "0SR" },
-  { code: "LHAAJ", name: "WITCH HAT", display: "LHAAJ.", sr: "0SR" },
-  { code: "LHAAD", name: "USHANKA", display: "LHAAD.", sr: "0SR" },
-  { code: "LHABD", name: "SANTA HAT", display: "LHABD.", sr: "0SR" },
-  { code: "LHABE", name: "SNOWMAN HAT", display: "LHABE.", sr: "0SR" },
-  { code: "LHABG", name: "ELF HAT", display: "LHABG.", sr: "0SR" }
+// Helper to render download cards
+function renderDownloads(containerId, items, emptyText) {
+  const el = document.getElementById(containerId);
+  if (!items || items.length === 0) {
+    el.innerHTML = `<div class="empty">${emptyText}</div>`;
+    return;
+  }
+
+  el.innerHTML = items.map(item => `
+    <div class="card">
+      <h3>${item.name}</h3>
+      <p>${item.description || ''}</p>
+      ${item.version ? `<p style="font-size:12px;color:#8b93a7">v${item.version}</p>` : ''}
+      <a class="download-btn" href="${item.download}" target="_blank" rel="noopener">
+        Download
+      </a>
+    </div>
+  `).join('');
+}
+
+// Load projects, menus, scripts
+async function loadData() {
+  try {
+    const [projects, menus, scripts] = await Promise.all([
+      fetch('data/projects.json').then(r => r.json()).catch(() => []),
+      fetch('data/menus.json').then(r => r.json()).catch(() => []),
+      fetch('data/scripts.json').then(r => r.json()).catch(() => [])
+    ]);
+
+    renderDownloads('projects-list', projects, 'No Unity projects uploaded yet.<br>Add some to UnityProjects/ and list them in data/projects.json');
+    renderDownloads('menus-list', menus, 'No mod menus uploaded yet.<br>Add some to ModMenus/ and list them in data/menus.json');
+    renderDownloads('scripts-list', scripts, 'No scripts uploaded yet.<br>Add some to Scripts/ and list them in data/scripts.json');
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+loadData();
+
+// Cosmetics sample + search
+const cosmetics = [
+  { code: "LSABN", name: "SHINY ROCK SPECIAL" },
+  { code: "LBAAD", name: "ADMINISTRATOR BADGE" },
+  { code: "LFAAN", name: "AVIATORS" },
+  { code: "LHAAA", name: "BANANA HAT" },
+  { code: "LHABB", name: "CHROME COWBOY HAT" },
+  { code: "LHAAM", name: "CLOCHE" },
+  { code: "LHAAK", name: "COCONUT" },
+  { code: "LHAAN", name: "COWBOY HAT" },
+  { code: "LBAAE", name: "EARLY ACCESS" },
+  { code: "LHAAO", name: "FEZ" },
+  { code: "LHAAL", name: "SUNHAT" },
+  { code: "LHABA", name: "SUNNY SUNHAT" },
+  { code: "LSAAS", name: "SWEETHEART BUNDLE" },
+  { code: "LHAAP", name: "TOP HAT" },
+  { code: "LFAAM", name: "TORTOISESHELL SUNGLASSES" },
+  { code: "LHAAF", name: "BASEBALL CAP" },
+  { code: "LHAAQ", name: "BASIC BEANIE" },
+  { code: "LFAAC", name: "BASIC EARRINGS" },
+  { code: "LBAAC", name: "BASIC SCARF" },
+  { code: "LFAAA", name: "BIG EYEBROWS" },
+  { code: "LBAAB", name: "BOWTIE" },
+  { code: "LFABC", name: "BOXY SUNGLASSES" },
+  { code: "LHABC", name: "CHEFS HAT" },
+  { code: "LHAAS", name: "FLOWER CROWN" },
+  { code: "LHAAG", name: "GOLDEN HEAD" },
+  { code: "LHAAC", name: "PARTY HAT" },
+  { code: "LHAAI", name: "PINEAPPLE HAT" },
+  { code: "LHAAR", name: "WHITE FEDORA" },
+  { code: "LHAAB", name: "CAT EARS" },
+  { code: "LHAAV", name: "CLOWN WIG" },
+  { code: "LHAAU", name: "PUMPKIN HAT" },
+  { code: "LHAAY", name: "STAR PRINCESS TIARA" },
+  { code: "LHAAW", name: "VAMPIRE WIG" },
+  { code: "LHAAX", name: "WEREWOLF EARS" },
+  { code: "LHAAJ", name: "WITCH HAT" },
+  { code: "LHAAD", name: "USHANKA" },
+  { code: "LHABD", name: "SANTA HAT" },
+  { code: "LHABE", name: "SNOWMAN HAT" },
+  { code: "LHABG", name: "ELF HAT" }
 ];
 
 function renderCosmetics(list) {
   const tbody = document.getElementById('cosmetics-body');
-  tbody.innerHTML = '';
-
-  list.forEach(item => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${item.code}</td>
-      <td>${item.name}</td>
-      <td>${item.display}</td>
-      <td>${item.sr}</td>
-    `;
-    tbody.appendChild(tr);
-  });
+  tbody.innerHTML = list.map(c => `
+    <tr>
+      <td>${c.code}</td>
+      <td>${c.name}</td>
+    </tr>
+  `).join('');
 }
 
-// Initial render
-renderCosmetics(sampleCosmetics);
+renderCosmetics(cosmetics);
 
-// Search
-document.getElementById('cosmetic-search').addEventListener('input', (e) => {
+document.getElementById('search').addEventListener('input', e => {
   const q = e.target.value.toLowerCase().trim();
-  if (!q) {
-    renderCosmetics(sampleCosmetics);
-    return;
-  }
-  const filtered = sampleCosmetics.filter(item =>
-    item.name.toLowerCase().includes(q) ||
-    item.code.toLowerCase().includes(q) ||
-    item.display.toLowerCase().includes(q)
-  );
-  renderCosmetics(filtered);
+  if (!q) return renderCosmetics(cosmetics);
+  renderCosmetics(cosmetics.filter(c =>
+    c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)
+  ));
 });
