@@ -5,79 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GTAG Copies Hub</title>
   <link rel="stylesheet" href="css/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="layout">
-    <header class="topbar">
+  <div class="bg-glow"></div>
+
+  <div class="app">
+    <header class="header">
       <div class="brand">
-        <span class="logo">🦍</span>
-        <span class="name">GTAG Copies Hub</span>
+        <div class="logo">🦍</div>
+        <div>
+          <div class="brand-title">GTAG Copies</div>
+          <div class="brand-sub">Hub</div>
+        </div>
       </div>
-      <nav class="tabs">
-        <button class="tab active" data-tab="projects">Unity Projects</button>
-        <button class="tab" data-tab="modmenus">Mod Menus</button>
-        <button class="tab" data-tab="scripts">Scripts</button>
-        <button class="tab" data-tab="cosmetics">Cosmetics</button>
-        <button class="tab" data-tab="resources">Resources</button>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="projects">Projects</button>
+        <button class="nav-btn" data-tab="menus">Mod Menus</button>
+        <button class="nav-btn" data-tab="scripts">Scripts</button>
+        <button class="nav-btn" data-tab="cosmetics">Cosmetics</button>
+        <button class="nav-btn" data-tab="about">About</button>
       </nav>
     </header>
 
-    <main class="content">
-      <section id="projects" class="panel active">
-        <div class="section-header">
+    <main>
+      <section id="projects" class="tab active">
+        <div class="hero">
           <h1>Unity Projects</h1>
-          <p>Downloadable Unity projects for Gorilla Tag copies</p>
+          <p>Upload a project to <code>UnityProjects/</code> and it appears here automatically.</p>
         </div>
-        <div class="info-box">
-          <strong>How to add a project:</strong> Upload the full Unity project folder into <code>UnityProjects/</code>, then add it to <code>data/projects.json</code>.
+        <div class="grid" id="projects-grid">
+          <div class="loading">Loading projects…</div>
         </div>
-        <div class="download-grid" id="projects-list"></div>
       </section>
 
-      <section id="modmenus" class="panel">
-        <div class="section-header">
+      <section id="menus" class="tab">
+        <div class="hero">
           <h1>Mod Menus</h1>
-          <p>Mod menus for GTAG copies / custom clients</p>
+          <p>Upload menus to <code>ModMenus/</code> and they appear here automatically.</p>
         </div>
-        <div class="info-box">
-          <strong>How to add a menu:</strong> Put the menu folder inside <code>ModMenus/</code> and list it in <code>data/menus.json</code>.
+        <div class="grid" id="menus-grid">
+          <div class="loading">Loading menus…</div>
         </div>
-        <div class="download-grid" id="menus-list"></div>
       </section>
 
-      <section id="scripts" class="panel">
-        <div class="section-header">
+      <section id="scripts" class="tab">
+        <div class="hero">
           <h1>Scripts</h1>
-          <p>Useful C# scripts and Harmony patches</p>
+          <p>Upload scripts to <code>Scripts/</code> and they appear here automatically.</p>
         </div>
-        <div class="info-box">
-          <strong>How to add scripts:</strong> Drop files into <code>Scripts/</code> and list them in <code>data/scripts.json</code>.
+        <div class="grid" id="scripts-grid">
+          <div class="loading">Loading scripts…</div>
         </div>
-        <div class="download-grid" id="scripts-list"></div>
       </section>
 
-      <section id="cosmetics" class="panel">
-        <div class="section-header">
-          <h1>Cosmetics List</h1>
+      <section id="cosmetics" class="tab">
+        <div class="hero">
+          <h1>Cosmetics</h1>
           <p>Searchable list of Gorilla Tag cosmetics</p>
         </div>
-        <input type="text" id="search" class="search" placeholder="Search by name or code..." />
-        <div class="table-box">
+        <div class="search-wrap">
+          <input type="text" id="search" placeholder="Search by name or code…" />
+        </div>
+        <div class="table-card">
           <table>
-            <thead><tr><th>Code</th><th>Name</th></tr></thead>
+            <thead>
+              <tr><th>Code</th><th>Name</th></tr>
+            </thead>
             <tbody id="cosmetics-body"></tbody>
           </table>
         </div>
       </section>
 
-      <section id="resources" class="panel">
-        <div class="section-header">
-          <h1>Resources</h1>
-          <p>Tools and useful links</p>
+      <section id="about" class="tab">
+        <div class="hero">
+          <h1>About</h1>
+          <p>Resources for making Gorilla Tag copies</p>
         </div>
-        <div class="download-grid">
-          <div class="card">
+        <div class="about-grid">
+          <div class="info-card">
+            <h3>How it works</h3>
+            <p>Just upload files into the folders on GitHub. The site automatically lists them and creates download buttons based on the file name.</p>
+          </div>
+          <div class="info-card">
             <h3>Recommended Tools</h3>
             <ul>
               <li>Unity (match game version)</li>
@@ -87,14 +98,14 @@
               <li>dnSpy / ILSpy</li>
             </ul>
           </div>
-          <div class="card">
+          <div class="info-card">
             <h3>Links</h3>
             <ul>
               <li><a href="https://github.com/BepInEx/BepInEx" target="_blank">BepInEx</a></li>
-              <li><a href="https://github.com/iforhot/gorilla-tag-copy" target="_blank">This GitHub Repo</a></li>
+              <li><a href="https://github.com/iforhot/gorilla-tag-copy" target="_blank">This Repository</a></li>
             </ul>
           </div>
-          <div class="card">
+          <div class="info-card warning">
             <h3>Disclaimer</h3>
             <p>For private / educational use only. Do not use against official Gorilla Tag servers.</p>
           </div>
@@ -102,10 +113,13 @@
       </section>
     </main>
 
-    <footer class="footer">
-      <a href="https://github.com/iforhot/gorilla-tag-copy" target="_blank">GitHub Repository</a>
+    <footer>
+      <a href="https://github.com/iforhot/gorilla-tag-copy" target="_blank">GitHub</a>
+      <span>•</span>
+      <span>GTAG Copies Hub</span>
     </footer>
   </div>
+
   <script src="js/app.js"></script>
 </body>
 </html>
